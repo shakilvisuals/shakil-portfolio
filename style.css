@@ -892,8 +892,7 @@ body.has-custom-cursor .cursor {
 }
 
 .zero-case > div {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
+  contain: layout style paint;
 }
 
 .zero-section-label,
@@ -1034,6 +1033,7 @@ body.has-custom-cursor .cursor {
 .zero-rail {
   display: grid;
   grid-auto-flow: column;
+  align-items: start;
   gap: 14px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -1047,25 +1047,34 @@ body.has-custom-cursor .cursor {
 
 .zero-slide {
   scroll-snap-align: start;
-  aspect-ratio: 4 / 5;
+  height: auto;
+  aspect-ratio: auto;
   overflow: hidden;
   border-radius: 6px;
+  background: transparent;
 }
 
+/* Flush poster framing: no forced 2:3 box or light letterboxing */
 .zero-rail.posters .zero-slide {
-  aspect-ratio: 2 / 3;
-  background: #f4f4f2;
+  height: auto;
+  aspect-ratio: auto;
+  background: transparent;
   border: 1px solid #262624;
 }
 
 .zero-rail.posters .zero-img {
+  width: 100%;
+  height: auto;
   object-fit: contain;
-  background: #f4f4f2;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .zero-rail.tees .zero-slide { aspect-ratio: 4 / 3; }
 
 .zero-slide .zero-img {
+  width: 100%;
   height: 100%;
   object-fit: cover;
 }
@@ -1257,6 +1266,7 @@ body.has-custom-cursor .cursor {
   .zero-rail.tees {
     display: grid;
     grid-auto-flow: column;
+    align-items: start;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 4px;
@@ -1269,8 +1279,15 @@ body.has-custom-cursor .cursor {
   .zero-rail.tees { grid-auto-columns: 84%; }
 
   .zero-rail.posters .zero-slide {
-    aspect-ratio: 2 / 3;
+    height: auto;
+    aspect-ratio: auto;
+    background: transparent;
     scroll-snap-align: center;
+  }
+
+  .zero-rail.posters .zero-img {
+    height: auto;
+    object-fit: contain;
   }
 
   .zero-rail.tees .zero-slide {
@@ -1278,7 +1295,7 @@ body.has-custom-cursor .cursor {
     scroll-snap-align: center;
   }
 
-  .zero-rail .zero-img { height: 100%; }
+  .zero-rail.tees .zero-img { height: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1289,4 +1306,31 @@ body.has-custom-cursor .cursor {
   *:after {
     transition: none !important;
   }
+}
+
+/* Generic poster-card / slide helpers */
+.poster-card,
+.campaign-poster,
+.poster-slide {
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.poster-card img,
+.campaign-poster img,
+.poster-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0;
+}
+
+.poster-grid,
+.poster-row,
+.swipe-deck {
+  align-items: start;
 }
