@@ -295,6 +295,8 @@ a {
 .art-bottom {
   bottom: 23px;
   left: 25px;
+  color: #f9f9f9;
+  opacity: 1;
 }
 
 /* 01 — ZERO_ (Jade #00d084) */
@@ -355,10 +357,6 @@ a {
   color: #f4e4d4;
 }
 
-.art-aroma .art-bottom {
-  color: rgba(244, 228, 212, 0.62);
-}
-
 /* 03 — VELMONT ATELIER (Cool Silver #aeb6c2) */
 .art-velmont {
   background: #0f0f0f;
@@ -388,10 +386,6 @@ a {
   font: 18px Georgia, serif;
   letter-spacing: .34em;
   color: #f3f5f8;
-}
-
-.art-velmont .art-bottom {
-  color: rgba(243, 245, 248, 0.56);
 }
 
 /* 04 — LUMORA (Rose #d4a5a5) */
@@ -424,10 +418,6 @@ a {
   font: 22px Georgia, serif;
   letter-spacing: .3em;
   color: #f6eeee;
-}
-
-.art-lumora .art-bottom {
-  color: rgba(246, 238, 238, 0.6);
 }
 
 /* 05 — WAVE (Electric Blue #66b2ff) */
