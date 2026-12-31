@@ -146,12 +146,21 @@ progressBar.className = 'scroll-progress';
 progressBar.setAttribute('aria-hidden', 'true');
 document.body.appendChild(progressBar);
 
+let scrollRafId = null;
+
 function updateProgressBar() {
+  scrollRafId = null;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   const progress = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
   progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
 }
 
-window.addEventListener('scroll', updateProgressBar, { passive: true });
-window.addEventListener('resize', updateProgressBar, { passive: true });
+function scheduleProgressUpdate() {
+  if (!scrollRafId) {
+    scrollRafId = requestAnimationFrame(updateProgressBar);
+  }
+}
+
+window.addEventListener('scroll', scheduleProgressUpdate, { passive: true });
+window.addEventListener('resize', scheduleProgressUpdate, { passive: true });
 updateProgressBar();
