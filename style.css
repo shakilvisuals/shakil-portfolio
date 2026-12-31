@@ -862,6 +862,20 @@ body.has-custom-cursor .cursor {
   color: var(--page-accent);
 }
 
+/* Keep case-study section labels (01 //, 02 //, etc.) locked to page accent */
+.zero-page .zero-section-label,
+.zero-page .zero-section-label:hover,
+.aroma-page .aroma-section-label,
+.aroma-page .aroma-section-label:hover,
+.velmont-page .velmont-section-label,
+.velmont-page .velmont-section-label:hover,
+.lumora-page .lumora-section-label,
+.lumora-page .lumora-section-label:hover,
+.wave-page .wave-section-label,
+.wave-page .wave-section-label:hover {
+  color: var(--page-accent) !important;
+}
+
 [class$="-page"] .scroll-progress {
   background: var(--page-accent);
 }
