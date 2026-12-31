@@ -1295,6 +1295,10 @@ body.has-custom-cursor .cursor {
   }
 
   .zero-rail.tees .zero-img { height: 100%; }
+
+  .zero-rationale-card > div:nth-child(2) {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
