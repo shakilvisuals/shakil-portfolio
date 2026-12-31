@@ -1,4 +1,4 @@
-# Shakil — Graphic & Motion Design Portfolio
+# Shakil - Graphic & Motion Design Portfolio
 
 A responsive, dark editorial portfolio built with plain HTML5, CSS3, and Vanilla JavaScript—featuring standalone case-study pages, project-specific accent colors, a custom magnetic cursor, and mobile swipe-card decks.
 
